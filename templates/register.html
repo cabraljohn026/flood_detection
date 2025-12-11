@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flood Alert Registration</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url("/static/sapalibutad_bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+
+            /* Center the card */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.60);
+            padding: 30px;
+            width: 380px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+
+        h1 {
+            margin: 0;
+            margin-bottom: 10px;
+            color: #003f6b;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        p.description {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+        }
+
+        button {
+            width: 95%;
+            background: #007BFF;
+            color: white;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            font-size: 17px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #0056cc;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Barangay Sapalibutad<br>Flood Alert Registration</h1>
+    <p class="description">
+        Register your mobile number to receive real-time SMS alerts when the river water level becomes dangerous.
+    </p>
+
+    <form id="regForm">
+        <input type="text" name="name" placeholder="Full Name" required><br>
+        <input type="text" name="number" placeholder="Phone Number" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+document.getElementById("regForm").onsubmit = async function(e) {
+    e.preventDefault();
+
+    let formData = new FormData(e.target);
+
+    let res = await fetch("/register", {
+        method: "POST",
+        body: formData
+    });
+
+    let text = await res.text();
+    document.getElementById("msg").innerHTML = text;
+};
+</script>
+
+</body>
+</html>
